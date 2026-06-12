@@ -211,6 +211,16 @@ if(!empty($viewobj->attempts)) {
             if ($count) {
                 $sql = "update training_eventteststatus set part_status = 2, mdlgrade= ".$viewobj->mygrade." where mdlemail = '".$USER->email."' and mdlcourse_id = ".$quiz->course." and mdlquiz_id = ".$quiz->id." and mdlattempt_id=".$a->id." and part_status = 1";
                 $result = $mysqli->query($sql);
+                if ($result === false) {
+                    error_log("Spoken Moodle Update EventTestStatus: ERROR | Error: " . $mysqli->error . " | Query: " . $sql . " | Email: " . $USER->email . " | Course ID: " . $quiz->course . " | Quiz ID: " . $quiz->id . " | Attempt ID: " . $a->id);
+                } else {
+                    $affected_rows = $mysqli->affected_rows;
+                    if ($affected_rows > 0) {
+                        error_log("Spoken Moodle Update EventTestStatus: SUCCESS | Email: " . $USER->email . " | Course ID: " . $quiz->course . " | Quiz ID: " . $quiz->id . " | Attempt ID: " . $a->id . " | Affected Rows: " . $affected_rows);
+                    } else {
+                        error_log("Spoken Moodle Update EventTestStatus: ZERO_ROWS | Email: " . $USER->email . " | Course ID: " . $quiz->course . " | Quiz ID: " . $quiz->id . " | Attempt ID: " . $a->id);
+                    }
+                }
             }
         }
     }
